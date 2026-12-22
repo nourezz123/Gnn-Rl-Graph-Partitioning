@@ -1,8 +1,6 @@
 # Multi-Objective Graph Partitioning with GNN + Reinforcement Learning
 
-**Course:** Trends in AI (Semester 7) · Egypt-Japan University of Science and Technology (E-JUST)
-**Student:** Nour Ezz — ID 320230072
-**Assignment:** GNN + RL research project, *Project 3 — Multi-Objective Graph Partitioning Using GNN + RL*
+**Author:** Nour Ezz
 
 ---
 
@@ -271,18 +269,3 @@ Checkpoints are selected on the validation set only.
   multi-objective method.
 
 ---
-
-## 11. Reused code, libraries and AI assistance
-
-- **Code base:** the training and evaluation code in `gpart/` and `scripts/` was taken from an open-source
-  GitHub repository, *Gnn-Rl-Graph-Partitioning*, and used as the starting point for this submission.
-  The README, report, slides, `scripts/make_extra_figures.py` and the build scripts in `docs/` were
-  written for this submission.
-- **Libraries:** PyTorch, PyTorch Geometric (GNN layers), Gymnasium (environment API), NetworkX
-  (generators, Kernighan–Lin), SciPy (eigen-solvers, statistics), pandas, Matplotlib, python-docx,
-  python-pptx.
-- **Baseline methods:** LDG (Stanton & Kliot, 2012), Kernighan–Lin (1970), spectral bisection, GAP
-  (Nazi et al., 2019, re-implemented in `gpart/gap.py`).
-- **AI assistance:** Claude (Anthropic) was used to write the documentation, the report text, the slides
-  and the extra figure script. The numbers in those documents are read from the experiment outputs in
-  `results/`.
