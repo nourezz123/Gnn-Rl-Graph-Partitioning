@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs_quick/
+results_quick/
+data/snap/
+# Keep runs/ checkpoints if you want to submit them; otherwise uncomment:
+# runs/
+.venv/
+venv/
+*.egg-info/
+~$*
+# Course handout from the instructor (not ours to redistribute)
+GNN_RL_Undergraduate_Project_Assignment*.docx
+# Private study notes
+docs/DISCUSSION_GUIDE.md
+docs/ALGORITHMS_AND_FILES.md

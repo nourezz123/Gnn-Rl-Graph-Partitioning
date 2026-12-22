@@ -1,0 +1,11 @@
+{
+  "variant": "ppo_mlp",
+  "method": "ppo",
+  "group": "main",
+  "seed": 2,
+  "overrides": {
+    "model": {
+      "encoder": "mlp"
+    }
+  }
+}

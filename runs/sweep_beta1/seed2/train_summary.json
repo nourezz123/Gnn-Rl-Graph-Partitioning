@@ -1,0 +1,17 @@
+{
+  "best_val_objective": 0.6948104679455778,
+  "env_steps": 198656,
+  "episodes": 3301,
+  "train_time_s": 355.4655153000058,
+  "n_params": 63554,
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "numpy": "1.26.4",
+    "torch_geometric": "2.8.1",
+    "networkx": "3.6"
+  }
+}

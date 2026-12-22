@@ -1,0 +1,14 @@
+{
+  "variant": "ppo_sage_randorder",
+  "method": "ppo",
+  "group": "ablation",
+  "seed": 2,
+  "overrides": {
+    "model": {
+      "encoder": "sage"
+    },
+    "env": {
+      "node_order": "random"
+    }
+  }
+}

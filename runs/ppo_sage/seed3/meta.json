@@ -1,0 +1,11 @@
+{
+  "variant": "ppo_sage",
+  "method": "ppo",
+  "group": "main",
+  "seed": 3,
+  "overrides": {
+    "model": {
+      "encoder": "sage"
+    }
+  }
+}

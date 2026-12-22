@@ -1,0 +1,12 @@
+{
+  "config": "configs/default.yaml",
+  "stages": [
+    "main",
+    "ablation",
+    "gap",
+    "sweep",
+    "eval",
+    "plot"
+  ],
+  "elapsed_s": 5007.764515399998
+}

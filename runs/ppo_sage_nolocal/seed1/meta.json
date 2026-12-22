@@ -1,0 +1,14 @@
+{
+  "variant": "ppo_sage_nolocal",
+  "method": "ppo",
+  "group": "ablation",
+  "seed": 1,
+  "overrides": {
+    "model": {
+      "encoder": "sage"
+    },
+    "env": {
+      "local_feats": false
+    }
+  }
+}

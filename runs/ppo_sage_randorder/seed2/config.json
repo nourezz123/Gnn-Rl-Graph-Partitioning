@@ -1,0 +1,187 @@
+{
+  "device": "auto",
+  "k": 4,
+  "env": {
+    "eps": 0.05,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "node_order": "random",
+    "local_feats": true
+  },
+  "train_graphs": {
+    "kinds": [
+      "er",
+      "ba",
+      "sbm"
+    ],
+    "n_min": 40,
+    "n_max": 80,
+    "avg_deg": 6,
+    "node_weights": "unit"
+  },
+  "val": {
+    "count": 20,
+    "seed": 1000
+  },
+  "model": {
+    "encoder": "sage",
+    "hidden": 64,
+    "layers": 3
+  },
+  "ppo": {
+    "total_steps": 200000,
+    "n_envs": 16,
+    "rollout_len": 128,
+    "epochs": 4,
+    "minibatch_size": 256,
+    "lr": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "val_every": 5
+  },
+  "gap": {
+    "encoder": "sage",
+    "epochs": 600,
+    "graphs_per_epoch": 16,
+    "lr": 0.001,
+    "balance_weight": 1.0,
+    "val_every": 20
+  },
+  "test_sets": {
+    "test_iid": {
+      "type": "synthetic",
+      "count": 50,
+      "seed": 2000
+    },
+    "test_large": {
+      "type": "synthetic",
+      "count": 20,
+      "seed": 3000,
+      "dist": {
+        "n_min": 200,
+        "n_max": 300
+      }
+    },
+    "test_xl": {
+      "type": "synthetic",
+      "count": 5,
+      "seed": 4000,
+      "dist": {
+        "n_min": 800,
+        "n_max": 1000
+      }
+    },
+    "test_shift": {
+      "type": "synthetic",
+      "count": 30,
+      "seed": 5000,
+      "dist": {
+        "kinds": [
+          "rgg",
+          "ws"
+        ]
+      }
+    },
+    "test_noisy": {
+      "type": "perturbed",
+      "base": "test_iid",
+      "frac": 0.2,
+      "seed": 6000
+    },
+    "real": {
+      "type": "real",
+      "names": [
+        "karate",
+        "les_miserables",
+        "email-Eu-core",
+        "ca-GrQc"
+      ]
+    }
+  },
+  "experiments": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "baselines": [
+      "random",
+      "ldg",
+      "spectral",
+      "kl",
+      "metis"
+    ],
+    "main": [
+      {
+        "name": "ppo_sage",
+        "model": {
+          "encoder": "sage"
+        }
+      },
+      {
+        "name": "ppo_gat",
+        "model": {
+          "encoder": "gat"
+        }
+      },
+      {
+        "name": "ppo_mlp",
+        "model": {
+          "encoder": "mlp"
+        }
+      }
+    ],
+    "ablations": [
+      {
+        "name": "ppo_sage_nolocal",
+        "model": {
+          "encoder": "sage"
+        },
+        "env": {
+          "local_feats": false
+        }
+      },
+      {
+        "name": "ppo_sage_randorder",
+        "model": {
+          "encoder": "sage"
+        },
+        "env": {
+          "node_order": "random"
+        }
+      }
+    ],
+    "gap": {
+      "name": "gap_sage"
+    },
+    "beta_sweep": {
+      "betas": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        5.0
+      ],
+      "eps": 0.5,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "base": {
+        "model": {
+          "encoder": "sage"
+        }
+      },
+      "eval_sets": [
+        "test_iid"
+      ]
+    }
+  }
+}

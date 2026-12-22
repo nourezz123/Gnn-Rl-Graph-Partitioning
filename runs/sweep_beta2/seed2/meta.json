@@ -1,0 +1,16 @@
+{
+  "variant": "sweep_beta2",
+  "method": "ppo",
+  "group": "sweep",
+  "seed": 2,
+  "overrides": {
+    "model": {
+      "encoder": "sage"
+    },
+    "env": {
+      "beta": 2.0,
+      "eps": 0.5
+    }
+  },
+  "beta": 2.0
+}

@@ -1,0 +1,42 @@
+# Small settings to check that the whole pipeline works (minutes, not hours).
+# Results from this config are NOT for the report.
+base: default.yaml
+
+train_graphs:
+  n_min: 20
+  n_max: 40
+
+val:
+  count: 8
+
+ppo:
+  total_steps: 8192
+  n_envs: 8
+  rollout_len: 64
+  epochs: 2
+  minibatch_size: 128
+  val_every: 4
+
+gap:
+  epochs: 60
+  graphs_per_epoch: 8
+  val_every: 20
+
+test_sets:
+  test_iid:   {type: synthetic, count: 10, seed: 2000}
+  test_large: {type: synthetic, count: 4,  seed: 3000, dist: {n_min: 150, n_max: 200}}
+  test_xl:    {type: synthetic, count: 0,  seed: 4000}
+  test_shift: {type: synthetic, count: 6,  seed: 5000, dist: {kinds: [rgg, ws]}}
+  test_noisy: {type: perturbed, base: test_iid, frac: 0.2, seed: 6000}
+  real:       {type: real, names: [karate, les_miserables]}
+
+experiments:
+  seeds: [0, 1]
+  main:
+    - {name: ppo_sage, model: {encoder: sage}}
+    - {name: ppo_mlp,  model: {encoder: mlp}}
+  ablations:
+    - {name: ppo_sage_nolocal, model: {encoder: sage}, env: {local_feats: false}}
+  beta_sweep:
+    betas: [0.0, 2.0]
+    seeds: [0]

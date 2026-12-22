@@ -1,0 +1,13 @@
+# Tested versions on the development machine (Python 3.12, Windows 11, CPU)
+torch>=2.2            # 2.15.0+cpu installed here; install the CUDA build to use a GPU
+torch_geometric>=2.5  # 2.8.1
+gymnasium>=0.29       # 1.4.0
+networkx>=3.2         # 3.6
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=7.0
+# optional: METIS baseline (may not install on Windows; the pipeline skips it if missing)
+# pymetis>=2023.1
